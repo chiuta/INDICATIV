@@ -21,8 +21,8 @@
     "indicativ.v1",
     "indicativ.v1::"
   ],
-  "sizeBytes": 2710159,
-  "sha256": "4df042a18544c182b173fb7713f5d3930f98091d0f0d41bcc9d1cf89f8e61709",
+  "sizeBytes": 2712048,
+  "sha256": "1125eaf82f6ce95b3110e5ea982d6ea45c8e63896f49466ef1eb831bcd170225",
   "csp": {
     "present": true,
     "directives": {
