@@ -21,13 +21,13 @@
     "indicativ.v1",
     "indicativ.v1::"
   ],
-  "sizeBytes": 2746101,
-  "sha256": "9eadae2147c58427f6ce85b827938e28215a3137d9332495ddcb4b3ecb7a6275",
+  "sizeBytes": 2748539,
+  "sha256": "55dbc81fa293f4fc8859962ef0362704efd3933a089785792ccc07c7893f3ad3",
   "csp": {
     "present": true,
     "directives": {
       "default-src": "'none'",
-      "script-src": "sha256×11",
+      "script-src": "sha256×12",
       "style-src": "'unsafe-inline'",
       "img-src": "'self' data:",
       "manifest-src": "'self' data:",
