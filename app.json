@@ -2,8 +2,8 @@
   "schema": 1,
   "slug": "indicativ",
   "name": "INDICATIV — antrenor examen ANCOM radioamatori",
-  "version": "2.4.4",
-  "updated": "2026-11-30",
+  "version": "2.5.0",
+  "updated": "2026-12-26",
   "description": "INDICATIV: antrenor offline, neoficial, pentru examenul ANCOM de radioamator (clasele IV, III, I/II): repetiție spațiată și examen simulat. Fără cont, fără telemetrie.",
   "egress": [],
   "permissions": [
@@ -21,8 +21,8 @@
     "indicativ.v1",
     "indicativ.v1::"
   ],
-  "sizeBytes": 2753533,
-  "sha256": "62dbd964c5d2c596d352a1e0609be06fbe574e622a8bebe63cad7afdac549bd2",
+  "sizeBytes": 2754212,
+  "sha256": "c2b36ecee863d2f561a05af6bcd0c46548939ad9988a24b7e8990dfa7bccd192",
   "csp": {
     "present": true,
     "directives": {
