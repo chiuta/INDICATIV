@@ -8313,7 +8313,7 @@ dialog.fff-p2p .fff-p2p-warn{background:#3b2f0e;color:#ffe9b0;border-color:#d9a4
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="application-version" content="2.5.1">
 <meta name="last-updated" content="2026-12-27">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Xfi2lWpNsue3ofcSa6nKIqNj6Ud5N0Nl6+HJdsYSgNY=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-2NeMjs9JZpQV5vypSp7x+Th0eYm2iaYrdV3HlO8RCDE=' 'sha256-MTZjqdVUjV1hsF+JhmCtgeDHYfAsTrG21UtziozQcuk=' 'sha256-eBEF6Xo6xM/aESnhnIxrAM9i2TIx4bIdAdy1AhU3yJA=' 'sha256-cMDRqO4tXl/z218gIFruj2s/cXNuhlaM1q8/bLKdhxs=' 'sha256-aCczGAEDRNFbUeW4+P55vUC3TdoN5tTcB2xvV2wRyp0=' 'sha256-YO40Pa9U54kBXfBS8s7ySLVhwIuT7JC9cMSApha5DIk=' 'sha256-7U5ZIc5YY5CgaaHRZwAgsrAMTfXg5K52BvAOmUItFB0=' 'sha256-J9JuyXfMr6Xmnq+lMCNeuIV63catRz7X4XbCFOKWJG4=' 'sha256-eLR7+DvOfV8VVUSje/HzuCOqeohjtZttTT07zLZffCQ=' 'sha256-oYISwcu9ke0o6TuUMNjPJxQw8w6LC6/kQwqsZ5NKdh0='; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self' data:; base-uri 'none'; form-action 'none'; worker-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Xfi2lWpNsue3ofcSa6nKIqNj6Ud5N0Nl6+HJdsYSgNY=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-2NeMjs9JZpQV5vypSp7x+Th0eYm2iaYrdV3HlO8RCDE=' 'sha256-MTZjqdVUjV1hsF+JhmCtgeDHYfAsTrG21UtziozQcuk=' 'sha256-eBEF6Xo6xM/aESnhnIxrAM9i2TIx4bIdAdy1AhU3yJA=' 'sha256-cMDRqO4tXl/z218gIFruj2s/cXNuhlaM1q8/bLKdhxs=' 'sha256-aCczGAEDRNFbUeW4+P55vUC3TdoN5tTcB2xvV2wRyp0=' 'sha256-YO40Pa9U54kBXfBS8s7ySLVhwIuT7JC9cMSApha5DIk=' 'sha256-V/Zf3fZ7CY5qEfOzctpf1JUutciWtAZGFZNA2jqEOgI=' 'sha256-J9JuyXfMr6Xmnq+lMCNeuIV63catRz7X4XbCFOKWJG4=' 'sha256-eLR7+DvOfV8VVUSje/HzuCOqeohjtZttTT07zLZffCQ=' 'sha256-oYISwcu9ke0o6TuUMNjPJxQw8w6LC6/kQwqsZ5NKdh0='; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self' data:; base-uri 'none'; form-action 'none'; worker-src 'self'; upgrade-insecure-requests">
 <meta name="description" content="INDICATIV: antrenor offline, neoficial, pentru examenul ANCOM de radioamator (clasele IV, III, I/II): repetiție spațiată și examen simulat. Fără cont, fără telemetrie.">
 <link rel="canonical" href="https://indicativ.chiuta.ro/">
 <meta property="og:url" content="https://indicativ.chiuta.ro/">
@@ -9406,6 +9406,7 @@ function loadProfilesMeta(){
 function saveProfilesMeta(meta){
   try{ localStorage.setItem(PROFILES_KEY, JSON.stringify(meta)); }catch(e){}
 }
+const VALID_QIDS = new Set(QUESTIONS.map(q=>q.id));
 let PROFILES = loadProfilesMeta();
 const STORE_KEY = profileDataKey(PROFILES.current);
 let DB = loadDB();
@@ -9415,7 +9416,6 @@ function defaultDB(){
 }
 /* Build a clean DB from untrusted input (localStorage that may have been
    edited, or an imported file): only known keys, only valid types/ranges. */
-const VALID_QIDS = new Set(QUESTIONS.map(q=>q.id));
 function finiteNum(v, dflt){ return (typeof v==="number" && isFinite(v)) ? v : dflt; }
 function sanitizeDB(parsed){
   const d = defaultDB();
@@ -9471,7 +9471,16 @@ function loadDB(){
     const raw = localStorage.getItem(STORE_KEY);
     if(!raw) return defaultDB();
     return sanitizeDB(JSON.parse(raw));
-  }catch(e){ return defaultDB(); }
+  }catch(e){
+    try{
+      const bad = localStorage.getItem(STORE_KEY);
+      if(bad){
+        localStorage.setItem(STORE_KEY + '.backup', bad);
+        setTimeout(()=>alert('Progresul salvat nu a putut fi citit. O copie a fost păstrată în „' + STORE_KEY + '.backup”.'), 0);
+      }
+    }catch(_){ /* storage unavailable */ }
+    return defaultDB();
+  }
 }
 function saveDB(){
   try{ localStorage.setItem(STORE_KEY, JSON.stringify(DB)); }catch(e){ /* storage unavailable */ }
