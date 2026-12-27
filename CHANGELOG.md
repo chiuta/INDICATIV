@@ -1,5 +1,10 @@
 # Jurnal de modificări — INDICATIV
 
+## 2.5.2 — 2026-12-27
+
+- Progresul salvat nu se mai pierde la reîncărcare (VALID_QIDS declarat înainte de loadDB; copie la date corupte)
+- fff-kit 1.8.5: bara de zoom nu mai acoperă controale; anularea importului și sincronizarea nu mai pierd date.
+
 ## 2.5.1 — 2026-12-27
 
 - «Șterge datele aplicației» golește acum și istoricul (instantaneele locale): la ștergerea cu reîncărcare, datele șterse rămâneau în „mașina timpului” (fff-kit 1.8.4). Dacă ai șters datele înainte de această versiune, apasă butonul încă o dată.
